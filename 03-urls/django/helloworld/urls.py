@@ -1,9 +1,7 @@
-from django.urls import include, re_path
+from django.urls import re_path
+from samples import features, sections
 
-from samples import features
-from samples import sections
-
-from .views import welcome, repo_view, user_view
+from .views import repo_view, user_view, welcome
 
 # Uncomment the next two lines to enable the admin:
 # from django.contrib import admin
@@ -12,15 +10,16 @@ from .views import welcome, repo_view, user_view
 urlpatterns = [
     re_path(r"^welcome$", welcome),
     re_path(r"^(?P<user>\w+)$", user_view),
-    re_path(r"^(?P<user>\w+)/(?P<repo>\w+)$", repo_view, name='repo')
+    re_path(r"^(?P<user>\w+)/(?P<repo>\w+)$", repo_view, name="repo"),
 ]
 
 urlpatterns += [
-    re_path("^%s/%s$" % (s, f), welcome, name='%s-%s' % (s, f))
-    for s in sections for f in features
+    re_path(f"^{s}/{f}$", welcome, name=f"{s}-{f}")
+    for s in sections
+    for f in features
 ]
 
 urlpatterns += [
-    re_path(r"^(?P<user>\w+)/(?P<repo>\w+)/%s$" % f, welcome, name=f)
+    re_path(rf"^(?P<user>\w+)/(?P<repo>\w+)/{f}$", welcome, name=f)
     for f in features
 ]

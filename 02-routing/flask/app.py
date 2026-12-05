@@ -1,22 +1,19 @@
 from flask import Flask
-
-from samples import features
-from samples import sections
-
+from samples import features, sections
 
 main = Flask(__name__)
 
 
 def welcome(**route_args):
-    return 'Hello World!'
+    return "Hello World!"
 
 
 for s in sections:
     for f in features:
-        main.route('/%s/%s' % (s, f))(welcome)
+        main.route(f"/{s}/{f}")(welcome)
 
 for f in features:
-    main.route('/<locale>/%s' % f)(welcome)
+    main.route(f"/<locale>/{f}")(welcome)
 
 for f in features:
-    main.route('/<user>/<repo>/%s' % f)(welcome)
+    main.route(f"/<user>/<repo>/{f}")(welcome)

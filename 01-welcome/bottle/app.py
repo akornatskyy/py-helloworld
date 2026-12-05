@@ -1,9 +1,9 @@
-from bottle import route, default_app
+from bottle import default_app, route
 
 
-@route('/welcome')
+@route("/welcome")
 def index():
-    return 'Hello World!'
+    return "Hello World!"
 
 
 main = default_app()

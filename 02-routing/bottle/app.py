@@ -1,22 +1,20 @@
-from bottle import route, default_app
-
-from samples import features
-from samples import sections
+from bottle import default_app, route
+from samples import features, sections
 
 
 def index(**route_args):
-    return 'Hello World!'
+    return "Hello World!"
 
 
 for s in sections:
     for f in features:
-        route('/%s/%s' % (s, f))(index)
+        route(f"/{s}/{f}")(index)
 
 for f in features:
-    route('/<locale:re:(en|ru)>/%s' % f)(index)
+    route(f"/<locale:re:(en|ru)>/{f}")(index)
 
 for f in features:
-    route('/<user>/<repo>/%s' % f)(index)
+    route(f"/<user>/<repo>/{f}")(index)
 
 
 main = default_app()

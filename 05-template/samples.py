@@ -1,13 +1,9 @@
-
-
-class User(object):
-
+class User:
     def __init__(self, name):
         self.name = name
 
 
-class Item(object):
-
+class Item:
     def __init__(self, name, price):
         self.name = name
         self.price = price

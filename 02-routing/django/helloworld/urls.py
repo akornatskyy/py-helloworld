@@ -1,7 +1,5 @@
-from django.urls import include, re_path
-
-from samples import features
-from samples import sections
+from django.urls import re_path
+from samples import features, sections
 
 from .views import welcome
 
@@ -10,20 +8,15 @@ from .views import welcome
 # admin.autodiscover()
 
 
-handler404 = 'helloworld.views.error404'
+handler404 = "helloworld.views.error404"
 
 
 urlpatterns = [
-    re_path("^%s/%s$" % (s, f), welcome)
-    for s in sections for f in features
+    re_path(f"^{s}/{f}$", welcome) for s in sections for f in features
 ]
 
-urlpatterns += [
-    re_path(r"^(?P<locale>en|ru)/%s$" % f, welcome)
-    for f in features
-]
+urlpatterns += [re_path(rf"^(?P<locale>en|ru)/{f}$", welcome) for f in features]
 
 urlpatterns += [
-    re_path(r"^(?P<user>\w+)/(?P<repo>\w+)/%s$" % f, welcome)
-    for f in features
+    re_path(rf"^(?P<user>\w+)/(?P<repo>\w+)/{f}$", welcome) for f in features
 ]

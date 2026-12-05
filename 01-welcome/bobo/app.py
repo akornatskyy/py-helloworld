@@ -1,7 +1,14 @@
+import warnings
+
+warnings.filterwarnings(
+    "ignore",
+    category=SyntaxWarning,
+)
+
 import bobo
 
 
-@bobo.query('/welcome')
+@bobo.query("/welcome")
 def welcome():
     return "Hello World!"
 
